@@ -135,7 +135,7 @@ make install   # installs services/common + dev tooling into .venv, creates + in
 ```
 
 
-<img width="963" height="381" alt="Screenshot 2026-07-14 at 9 54 00 PM" src="https://github.com/user-attachments/assets/551564c2-d6db-4d3c-943d-c9bea07c9528" />
+<img width="900" alt="make install output" src="docs/screenshots/terminal-make-install.png" />
 
 
 ### Run the full end-to-end smoke test
@@ -163,11 +163,10 @@ make smoke
 ```
 
 
-<img width="807" height="717" alt="Screenshot 2026-07-14 at 10 11 58 PM" src="https://github.com/user-attachments/assets/537923b9-4935-4bcb-96b4-47ffec3e1249" />
+<img width="900" alt="make smoke: services starting" src="docs/screenshots/terminal-make-smoke-start.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="797" height="714" alt="Screenshot 2026-07-14 at 10 12 11 PM" src="https://github.com/user-attachments/assets/eeadf976-4499-4dc7-b8f4-3287202a95e2" />
+<img width="900" alt="make smoke: 11 passed, 0 failed" src="docs/screenshots/terminal-make-smoke-summary.png" />
 
 
 
@@ -176,7 +175,7 @@ make smoke
 ```bash
 make test
 ```
-<img width="1136" height="710" alt="Screenshot 2026-07-14 at 9 56 06 PM" src="https://github.com/user-attachments/assets/a19a3aff-8b1f-4495-ac51-962bf8cd1c13" />
+<img width="900" alt="make test output" src="docs/screenshots/terminal-make-test.png" />
 
 
 Runs every backend service's pytest suite independently (`pytest services/<name>` — not one
@@ -191,7 +190,7 @@ independent-deployability principle) plus the frontend's Vitest suite.
 make run-local
 ```
 
-<img width="759" height="655" alt="Screenshot 2026-07-14 at 10 13 42 PM" src="https://github.com/user-attachments/assets/acd4b4f3-e68d-4414-a673-3d049e051711" />
+<img width="900" alt="make run-local output" src="docs/screenshots/terminal-make-run-local.png" />
 
 
 This starts all 5 backend services (`sum-service` :8001, `mul-service` :8002, `monolith`
@@ -220,11 +219,8 @@ the exact same `deploy.sh` flow in the background and shows you exactly what to 
 it runs:
 
 
-<img width="922" height="467" alt="Screenshot 2026-07-14 at 10 19 54 PM" src="https://github.com/user-attachments/assets/be074983-6010-40a7-a867-e06573e2d09d" />
+<img width="900" alt="Deploy to Azure section on the Migration page" src="docs/screenshots/azure-deploy-button.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="918" height="524" alt="Screenshot 2026-07-14 at 10 43 17 PM" src="https://github.com/user-attachments/assets/917aaa2c-ec15-4a6e-8bf7-2f55285bbd5a" />
 
 
 
@@ -268,7 +264,7 @@ into the **Migration console** below as it goes — for example,
 `[Now running: Microservices architecture] Cutover complete. 100% of traffic now flows
 through the microservices path. Monolith can be decommissioned.`
 
-<img width="1423" height="700" alt="Screenshot 2026-07-14 at 9 12 37 PM" src="https://github.com/user-attachments/assets/38d8f0c5-57ad-427d-bd45-a516fa7a6be3" />
+<img width="900" alt="Migration page at stage 0, 100% monolith" src="docs/screenshots/migration-01-start.png" />
 
 **To step through it manually:** use the four controls under "Or step through it manually":
 - **← Back a stage** / **Advance stage →** — move one traffic-split stage at a time
@@ -290,19 +286,17 @@ lists every simulated request, most recent first, with its operation, routing ta
 latency, and hop count — the same data feeding the Compare Performance page.
 
 
-<img width="919" height="705" alt="Screenshot 2026-07-14 at 9 13 11 PM" src="https://github.com/user-attachments/assets/2e119418-b505-4a48-8caa-858d1ae160ad" />
+<img width="900" alt="Migration complete banner" src="docs/screenshots/migration-02-complete.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="826" height="703" alt="Screenshot 2026-07-14 at 9 13 47 PM" src="https://github.com/user-attachments/assets/716ae354-5405-46e8-b7b2-c8d485aec329" />
+<img width="900" alt="Live request trace and request log" src="docs/screenshots/migration-03-trace-and-log.png" />
 
 ## Compare Performance
 
-<img width="830" height="704" alt="Screenshot 2026-07-14 at 9 15 08 PM" src="https://github.com/user-attachments/assets/cbf5fb77-19c8-45b0-9170-82ad9bf091c6" />
+<img width="900" alt="Compare Performance: average latency by mode" src="docs/screenshots/compare-01.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="822" height="702" alt="Screenshot 2026-07-14 at 10 52 31 PM" src="https://github.com/user-attachments/assets/b62344b2-2989-4dd0-8ef0-62452f84dd58" />
+<img width="900" alt="Compare Performance: full page" src="docs/screenshots/compare-02-full.png" />
 
 
 ## Project Structure
@@ -324,6 +318,7 @@ microservices-lab/
 ├── azure/                   # optional Azure Container Apps deploy (Bicep + scripts)
 ├── diagram/generate_diagram.py
 ├── data/{monolith.png,microservices.png}   # before/after architecture diagrams
+├── docs/screenshots/         # every screenshot used in this README (committed, not uploaded)
 ├── Makefile
 ├── NOTICE.md                 # credit to the original repo this project is based on
 └── README.md
@@ -331,31 +326,27 @@ microservices-lab/
 
 ## Web App Screenshots
 
-<img width="1433" height="697" alt="Screenshot 2026-07-14 at 9 09 52 PM" src="https://github.com/user-attachments/assets/91a2c5ad-01e9-463e-9c16-abc50ef1ad56" />
+All README images live in [`docs/screenshots/`](docs/screenshots/), committed with the repo.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1434" height="702" alt="Screenshot 2026-07-14 at 9 10 07 PM" src="https://github.com/user-attachments/assets/c56aad7a-8fc8-4cc3-9658-8812ee08fb96" />
+<img width="900" alt="Overview page" src="docs/screenshots/web-01-overview.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1436" height="699" alt="Screenshot 2026-07-14 at 9 10 20 PM" src="https://github.com/user-attachments/assets/f406837f-e5e8-4696-bd21-5af9d25b5552" />
+<img width="900" alt="Run Operation page" src="docs/screenshots/web-02-operations.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1417" height="694" alt="Screenshot 2026-07-14 at 9 10 38 PM" src="https://github.com/user-attachments/assets/ef621a0c-dcda-443a-b127-a134724ed2d9" />
+<img width="900" alt="Service Health page" src="docs/screenshots/web-03-service-health.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1418" height="701" alt="Screenshot 2026-07-14 at 9 11 50 PM" src="https://github.com/user-attachments/assets/cd225fd6-54fe-46e1-a102-f4861eed67e1" />
+<img width="900" alt="Compare Performance page" src="docs/screenshots/compare-01.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1429" height="702" alt="Screenshot 2026-07-14 at 9 12 09 PM" src="https://github.com/user-attachments/assets/5b6cd7c0-7367-4979-a0eb-95af5e027586" />
+<img width="900" alt="Recent History page" src="docs/screenshots/web-05-history.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1423" height="700" alt="Screenshot 2026-07-14 at 9 12 37 PM" src="https://github.com/user-attachments/assets/974ec550-322b-4236-8a32-3d5162ed511c" />
+<img width="900" alt="Learn page" src="docs/screenshots/web-04-learn.png" />
+
+<br><br>
+<img width="900" alt="Migration page after cutover" src="docs/screenshots/migration-02-complete.png" />
 
 
 
